@@ -1,0 +1,16 @@
+# Weekly: is the live rules.json (in the desktop app's repo) still one this page can use? A failed
+# run means its schema changed: the page needs the desktop app's new math.
+name: rules
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/rules-online.test.js
